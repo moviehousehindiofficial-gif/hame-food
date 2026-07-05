@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Swaad Ghar — Authentic Indian Kitchen</title>
+<meta name="description" content="Swaad Ghar — fresh, authentic Indian food served with warmth. Book a table, browse our menu, and taste home." />
+
+<!-- Tailwind (CDN, JIT) -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Fonts: Cormorant Garamond (display) + Nunito Sans (body) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: {
+          display: ['"Cormorant Garamond"', 'serif'],
+          body: ['"Nunito Sans"', 'sans-serif'],
+        },
+      }
+    }
+  }
+</script>
+
+<style>
+  :root{
+    --bg:#FFF8F0;
+    --bg-soft:#FBEFE0;
+    --card:#FFFDF9;
+    --border:#EAD9C4;
+    --text:#2B2B2B;
+    --text-soft:#5C4B3E;
+    --heading:#5C3A21;
+    --primary:#D97706;
+    --primary-dark:#B75F04;
+    --secondary:#5C3A21;
+    --muted:#8A7A68;
+    --shadow: 0 10px 30px -12px rgba(92,58,33,0.18);
+    --overlay: rgba(20,12,6,0.55);
+  }
+  html.dark{
+    --bg:#181210;
+    --bg-soft:#1F1714;
+    --card:#221A16;
+    --border:#3A2B22;
+    --text:#F3E7D8;
+    --text-soft:#D9C4AE;
+    --heading:#F1D9A8;
+    --primary:#E7A83B;
+    --primary-dark:#C98C22;
+    --secondary:#D9B78F;
+    --muted:#A78F78;
+    --shadow: 0 14px 34px -14px rgba(0,0,0,0.55);
+    --overlay: rgba(10,6,3,0.68);
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Nunito Sans', sans-serif;
+    transition:background .4s ease, color .4s ease;
+  }
+  .font-display{ font-family:'Cormorant Garamond', serif; }
+  h1,h2,h3,h4,.heading-color{ color:var(--heading); }
+  .text-soft{ color:var(--text-soft); }
+  .text-muted{ color:var(--muted); }
+  .bg-app{ background:var(--bg); }
+  .bg-soft{ background:var(--bg-soft); }
+  .bg-card{ background:var(--card); }
+  .border-app{ border-color:var(--border); }
+  .text-primary{ color:var(--primary); }
+  .bg-primary{ background:var(--primary); }
+  .text-secondary{ color:var(--secondary); }
+  .shadow-warm{ box-shadow:var(--shadow); }
+
+  /* underline link hover */
+  .nav-link{ position:relative; color:var(--text-soft); transition:color .3s ease; }
+  .nav-link::after{
+    content:''; position:absolute; left:0; bottom:-6px; height:2px; width:0%;
+    background:var(--primary); transition:width .3s ease;
+  }
+  .nav-link:hover{ color:var(--heading); }
+  .nav-link:hover::after, .nav-link.active::after{ width:100%; }
+  .nav-link.active{ color:var(--primary); }
+
+  /* Buttons */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+    padding:.85rem 1.9rem; border-radius:.6rem; font-weight:700; letter-spacing:.02em;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease, filter .25s ease;
+    will-change:transform;
+  }
+  .btn:active{ transform:scale(.97); }
+  .btn-primary{ background:var(--primary); color:#fff; box-shadow:0 8px 20px -8px rgba(217,119,6,0.55); }
+  .btn-primary:hover{ transform:translateY(-3px); filter:brightness(1.07); box-shadow:0 14px 28px -10px rgba(217,119,6,0.6); }
+  .btn-outline{ background:transparent; color:var(--heading); border:1.5px solid var(--secondary); }
+  html.dark .btn-outline{ color:var(--text); border-color:var(--muted); }
+  .btn-outline:hover{ background:var(--secondary); color:#fff; transform:translateY(-3px); }
+  .btn-ghost{ background:var(--card); color:var(--heading); border:1px solid var(--border); }
+  .btn-ghost:hover{ transform:translateY(-2px); box-shadow:var(--shadow); }
+
+  /* Header */
+  #site-header{ transition: background .4s ease, box-shadow .4s ease, backdrop-filter .4s ease, border-color .4s ease; }
+  #site-header.scrolled{
+    background:var(--card); box-shadow:0 6px 24px -10px rgba(0,0,0,0.15);
+    border-bottom:1px solid var(--border);
+    backdrop-filter:saturate(160%) blur(10px);
+  }
+
+  /* Reveal animations */
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  .reveal-left{ opacity:0; transform:translateX(-28px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal-left.in{ opacity:1; transform:translateX(0); }
+  .reveal-right{ opacity:0; transform:translateX(28px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal-right.in{ opacity:1; transform:translateX(0); }
+  .reveal-scale{ opacity:0; transform:translateY(18px) scale(.96); transition:opacity .6s ease, transform .6s ease; }
+  .reveal-scale.in{ opacity:1; transform:translateY(0) scale(1); }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal,.reveal-left,.reveal-right,.reveal-scale{ transition:none !important; opacity:1 !important; transform:none !important; }
+    .hero-bg{ animation:none !important; }
+    html{ scroll-behavior:auto; }
+  }
+
+  /* Hero */
+  .hero-bg{ animation:heroZoom 22s ease-in-out infinite alternate; }
+  @keyframes heroZoom{ from{ transform:scale(1); } to{ transform:scale(1.09); } }
+  @keyframes fadeDown{ from{opacity:0; transform:translateY(-22px);} to{opacity:1; transform:translateY(0);} }
+  @keyframes slideLeft{ from{opacity:0; transform:translateX(-26px);} to{opacity:1; transform:translateX(0);} }
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);} }
+  .hero-title{ animation:fadeDown .9s ease both; }
+  .hero-sub{ animation:slideLeft .9s ease .25s both; }
+  .hero-ctas{ animation:fadeUp .9s ease .5s both; }
+
+  /* Food card */
+  .food-card{ transition:transform .35s ease, box-shadow .35s ease; }
+  .food-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow); }
+  .food-card .img-wrap{ overflow:hidden; border-radius:.9rem; }
+  .food-card img{ transition:transform .6s ease; }
+  .food-card:hover img{ transform:scale(1.08); }
+
+  /* Accordion */
+  .acc-panel{ max-height:0; overflow:hidden; transition:max-height .4s ease; }
+
+  /* Sparkle click effect */
+  .spark{
+    position:fixed; pointer-events:none; border-radius:50%;
+    background:radial-gradient(circle, #FFD98A, var(--primary) 70%);
+    width:6px; height:6px; z-index:9999;
+    animation:sparkOut .9s ease-out forwards;
+  }
+  @keyframes sparkOut{
+    0%{ opacity:1; transform:translate(0,0) scale(1); }
+    100%{ opacity:0; transform:translate(var(--dx), var(--dy)) scale(0.3); }
+  }
+
+  /* mobile menu */
+  #mobile-menu{ max-height:0; overflow:hidden; transition:max-height .45s ease; }
+  #mobile-menu.open{ max-height:420px; }
+  #mobile-menu a{ opacity:0; transform:translateY(-8px); transition:opacity .4s ease, transform .4s ease; }
+  #mobile-menu.open a{ opacity:1; transform:translateY(0); }
+
+  .section-eyebrow{ letter-spacing:.18em; text-transform:uppercase; font-size:.75rem; color:var(--primary); font-weight:800; }
+
+  input,textarea,select{ background:var(--card); border:1px solid var(--border); color:var(--text); }
+  input:focus,textarea:focus,select:focus{ outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(217,119,6,0.18); }
+
+  .toggle-track{ width:52px; height:28px; border-radius:999px; background:var(--secondary); position:relative; transition:background .3s ease; cursor:pointer; }
+  .toggle-dot{ position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%; background:#fff; transition:transform .35s ease; display:flex; align-items:center; justify-content:center; font-size:12px; }
+  html.dark .toggle-dot{ transform:translateX(24px); }
+
+  .page{ display:none; }
+  .page.active{ display:block; animation:fadeUp .5s ease both; }
+
+  ::-webkit-scrollbar{ width:10px; }
+  ::-webkit-scrollbar-thumb{ background:var(--muted); border-radius:8px; }
+  ::-webkit-scrollbar-track{ background:var(--bg-soft); }
+
+  .toast{ transition:transform .4s ease, opacity .4s ease; }
+</style>
+</head>
+<body class="bg-app font-body">
+
+<!-- ============ HEADER ============ -->
+<header id="site-header" class="fixed top-0 left-0 w-full z-50">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 flex items-center justify-between h-20">
+    <a href="#home" data-page="home" class="page-link flex items-center gap-2">
+      <span class="font-display text-3xl font-700 heading-color" style="font-weight:700;">Swaad<span class="text-primary"> Ghar</span></span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-9 font-body text-[15px] font-semibold">
+      <a href="#home" data-page="home" class="page-link nav-link active">Home</a>
+      <a href="#gallery" data-page="gallery" class="page-link nav-link">Gallery</a>
+      <a href="#about" data-page="about" class="page-link nav-link">About Us</a>
+      <a href="#contact" data-page="contact" class="page-link nav-link">Contact</a>
+      <a href="#admin" data-page="admin" class="page-link nav-link">Admin</a>
+    </nav>
+
+    <div class="flex items-center gap-4">
+      <div id="theme-toggle" class="toggle-track" title="Toggle dark / light mode">
+        <div class="toggle-dot">🌙</div>
+      </div>
+      <a href="#gallery" data-page="gallery" class="page-link btn btn-primary hidden sm:inline-flex !py-2.5 !px-5 text-sm">Book a Table</a>
+      <button id="hamburger" class="md:hidden flex flex-col gap-1.5 w-8">
+        <span class="h-[2px] w-full bg-current"></span>
+        <span class="h-[2px] w-full bg-current"></span>
+        <span class="h-[2px] w-full bg-current"></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="md:hidden bg-card border-t border-app">
+    <div class="flex flex-col px-6 py-4 gap-4 font-semibold">
+      <a href="#home" data-page="home" class="page-link">Home</a>
+      <a href="#gallery" data-page="gallery" class="page-link">Gallery</a>
+      <a href="#about" data-page="about" class="page-link">About Us</a>
+      <a href="#contact" data-page="contact" class="page-link">Contact</a>
+      <a href="#admin" data-page="admin" class="page-link">Admin</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HOME PAGE ============ -->
+<main>
+<section id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="relative h-[100vh] min-h-[600px] flex items-center overflow-hidden">
+    <div class="absolute inset-0 hero-bg" id="hero-bg-img" style="background-image:url('https://images.unsplash.com/photo-1585937421612-70a008356fbe?q=80&w=1800&auto=format&fit=crop'); background-size:cover; background-position:center;"></div>
+    <div class="absolute inset-0" style="background:linear-gradient(180deg, var(--overlay), rgba(10,6,3,0.75));"></div>
+    <div class="relative max-w-7xl mx-auto px-6 lg:px-8 w-full">
+      <p class="hero-title section-eyebrow text-[#F1D9A8]">Est. Family Kitchen</p>
+      <h1 class="hero-title font-display text-white text-5xl md:text-7xl leading-[1.05] mt-3 font-semibold max-w-3xl">
+        Fresh Indian Flavours, <br class="hidden sm:block"> Served With Warmth
+      </h1>
+      <p class="hero-sub text-[#F3E7D8]/90 text-lg md:text-xl mt-6 max-w-xl">
+        At Swaad Ghar, every dish is cooked fresh with authentic spices, honest ingredients and a lot of love — at prices every family can enjoy.
+      </p>
+      <div class="hero-ctas mt-9 flex flex-wrap gap-4">
+        <a href="#contact" data-page="contact" class="page-link btn btn-primary text-base">Book a Table</a>
+        <a href="#gallery" data-page="gallery" class="page-link btn text-base" style="background:rgba(255,255,255,0.12); color:#fff; border:1.5px solid rgba(255,255,255,0.5);">View Gallery</a>
+      </div>
+    </div>
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/70 text-xs tracking-widest animate-bounce hidden sm:block">SCROLL</div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="py-24 px-6 lg:px-8 bg-app">
+    <div class="max-w-4xl mx-auto text-center reveal">
+      <p class="section-eyebrow">Our Story, In Short</p>
+      <h2 class="font-display text-4xl md:text-5xl font-semibold mt-3">A Home-Style Kitchen, Open To All</h2>
+      <p class="text-soft text-lg mt-6 leading-relaxed">
+        Swaad Ghar started as a small family kitchen with one promise: honest, fresh, home-style Indian food for everyone — families, travellers passing through, and students far from home. Every plate we send out still carries that promise today.
+      </p>
+    </div>
+  </section>
+
+  <!-- FEATURED DISHES -->
+  <section class="py-20 px-6 lg:px-8 bg-soft">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center reveal mb-12">
+        <p class="section-eyebrow">Crowd Favourites</p>
+        <h2 class="font-display text-4xl md:text-5xl font-semibold mt-3">Featured Dishes</h2>
+      </div>
+      <div id="featured-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      <div class="text-center mt-12 reveal">
+        <a href="#gallery" data-page="gallery" class="page-link btn btn-outline">See Full Menu</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIAL OFFERS -->
+  <section class="py-20 px-6 lg:px-8 bg-app">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center reveal mb-12">
+        <p class="section-eyebrow">This Week</p>
+        <h2 class="font-display text-4xl md:text-5xl font-semibold mt-3">Special Offers</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="reveal-scale bg-card border border-app rounded-2xl p-8 shadow-warm">
+          <div class="text-primary text-4xl mb-3">🍛</div>
+          <h3 class="font-display text-2xl font-semibold">Family Thali Combo</h3>
+          <p class="text-soft mt-2 text-sm">4 dishes + rice + roti + dessert, made for sharing.</p>
+          <p class="mt-4 font-bold text-lg heading-color">₹499 <span class="text-sm text-muted line-through font-normal">₹649</span></p>
+        </div>
+        <div class="reveal-scale bg-card border border-app rounded-2xl p-8 shadow-warm" style="transition-delay:.1s">
+          <div class="text-primary text-4xl mb-3">🎓</div>
+          <h3 class="font-display text-2xl font-semibold">Student Lunch Deal</h3>
+          <p class="text-soft mt-2 text-sm">Valid ID gets a curry + rice + drink combo, every weekday.</p>
+          <p class="mt-4 font-bold text-lg heading-color">₹149 <span class="text-sm text-muted line-through font-normal">₹199</span></p>
+        </div>
+        <div class="reveal-scale bg-card border border-app rounded-2xl p-8 shadow-warm" style="transition-delay:.2s">
+          <div class="text-primary text-4xl mb-3">👨‍👩‍👧</div>
+          <h3 class="font-display text-2xl font-semibold">Weekend Family Bundle</h3>
+          <p class="text-soft mt-2 text-sm">Feeds 4, free dessert included, Fri–Sun only.</p>
+          <p class="mt-4 font-bold text-lg heading-color">₹899 <span class="text-sm text-muted line-through font-normal">₹1099</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY PREVIEW -->
+  <section class="py-20 px-6 lg:px-8 bg-soft">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center reveal mb-12">
+        <p class="section-eyebrow">A Peek Inside</p>
+        <h2 class="font-display text-4xl md:text-5xl font-semibold mt-3">From Our Kitchen &amp; Tables</h2>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="gallery-preview"></div>
+      <div class="text-center mt-10 reveal">
+        <a href="#gallery" data-page="gallery" class="page-link btn btn-primary">Explore Full Gallery</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="py-20 px-6 lg:px-8 bg-app">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center reveal mb-12">
+        <p class="section-eyebrow">Why Families Choose Us</p>
+        <h2 class="font-display text-4xl md:text-5xl font-semibold mt-3">Fresh. Honest. Welcoming.</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
+        <div class="reveal text-center px-3"><div class="text-3xl mb-3">🌿</div><h4 class="font-semibold">Fresh Ingredients</h4><p class="text-soft text-sm mt-1">Sourced daily, never frozen.</p></div>
+        <div class="reveal text-center px-3" style="transition-delay:.08s"><div class="text-3xl mb-3">🧼</div><h4 class="font-semibold">Hygienic Kitchen</h4><p class="text-soft text-sm mt-1">Clean prep, every single day.</p></div>
+        <div class="reveal text-center px-3" style="transition-delay:.16s"><div class="text-3xl mb-3">💰</div><h4 class="font-semibold">Fair Pricing</h4><p class="text-soft text-sm mt-1">Great food, honest bills.</p></div>
+        <div class="reveal text-center px-3" style="transition-delay:.24s"><div class="text-3xl mb-3">🙏</div><h4 class="font-semibold">Friendly Service</h4><p class="text-soft text-sm mt-1">You're a guest, not a table number.</p></div>
+        <div class="reveal text-center px-3" style="transition-delay:.32s"><div class="text-3xl mb-3">👨‍👩‍👧‍👦</div><h4 class="font-semibold">Family Comfort</h4><p class="text-soft text-sm mt-1">Space and seating made for everyone.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="py-20 px-6 lg:px-8 bg-soft">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center reveal mb-12">
+        <p class="section-eyebrow">Guests Say It Best</p>
+        <h2 class="font-display text-4xl md:text-5xl font-semibold mt-3">Loved By Our Regulars</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6" id="home-testimonials"></div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ GALLERY PAGE ============ -->
+<section id="page-gallery" class="page">
+  <section class="pt-36 pb-12 px-6 lg:px-8 bg-soft text-center">
+    <p class="section-eyebrow">Our Menu</p>
+    <h1 class="font-display text-4xl md:text-6xl font-semibold mt-3">Explore The Gallery</h1>
+    <p class="text-soft max-w-xl mx-auto mt-4">Real dishes, real portions, real prices — browse by category or search for what you're craving.</p>
+  </section>
+
+  <section class="px-6 lg:px-8 py-10 bg-app sticky top-20 z-30 border-b border-app">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-4 md:items-center md:justify-between">
+      <div class="flex gap-2 overflow-x-auto pb-1" id="category-filters"></div>
+      <div class="relative w-full md:w-72 shrink-0">
+        <input id="food-search" type="text" placeholder="Search a dish…" class="w-full rounded-full px-5 py-2.5 text-sm">
+      </div>
+    </div>
+  </section>
+
+  <section class="px-6 lg:px-8 py-14 bg-app">
+    <div class="max-w-7xl mx-auto">
+      <div id="food-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7"></div>
+      <p id="no-results" class="hidden text-center text-soft mt-10">No dishes match your search — try another name or category.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ============ ABOUT PAGE ============ -->
+<section id="page-about" class="page">
+  <section class="pt-36 pb-16 px-6 lg:px-8 bg-soft text-center">
+    <p class="section-eyebrow">Who We Are</p>
+    <h1 class="font-display text-4xl md:text-6xl font-semibold mt-3">About Swaad Ghar</h1>
+  </section>
+
+  <section class="py-16 px-6 lg:px-8 bg-app">
+    <div class="max-w-3xl mx-auto reveal text-center">
+      <p class="text-soft text-lg leading-relaxed">
+        Swaad Ghar began with a simple idea — that a restaurant can feel like your own kitchen, even when you're a stranger walking in for the first time. What started as one small family stove has grown into a full kitchen, but our mission hasn't changed: fresh ingredients, traditional recipes, honest prices, and a table that always has room for one more. Quality and hygiene are not extras here — they're the baseline for everything we cook.
+      </p>
+    </div>
+  </section>
+
+  <!-- Meet the owner -->
+  <section class="py-16 px-6 lg:px-8 bg-soft">
+    <div class="max-w-5xl mx-auto grid md:grid-cols-[280px_1fr] gap-10 items-center">
+      <div class="reveal-scale mx-auto">
+        <img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?q=80&w=600&auto=format&fit=crop" alt="Owner of Swaad Ghar" class="w-64 h-64 object-cover rounded-2xl shadow-warm mx-auto">
+      </div>
+      <div class="reveal-right">
+        <p class="section-eyebrow">Meet The Owner</p>
+        <h2 class="font-display text-3xl font-semibold mt-2">Ramesh Verma, Founder &amp; Head Chef</h2>
+        <p class="text-soft mt-4 leading-relaxed">
+          "I grew up watching my mother cook for the whole neighbourhood — nobody ever left hungry. Swaad Ghar is my way of keeping that table open. Every recipe here has been tasted, corrected, and approved by our own family before it ever reaches yours."
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team (text only) -->
+  <section class="py-16 px-6 lg:px-8 bg-app">
+    <div class="max-w-5xl mx-auto reveal">
+      <p class="section-eyebrow text-center">Behind The Scenes</p>
+      <h2 class="font-display text-3xl md:text-4xl font-semibold mt-2 text-center">Our Team</h2>
+      <div class="grid md:grid-cols-3 gap-8 mt-10">
+        <div><h4 class="font-semibold heading-color">Kitchen Team</h4><p class="text-soft text-sm mt-2">Trained cooks who treat every batch of spice and dough with the same care as their first day.</p></div>
+        <div><h4 class="font-semibold heading-color">Service Team</h4><p class="text-soft text-sm mt-2">Warm, attentive staff who remember regulars by name, not just by order.</p></div>
+        <div><h4 class="font-semibold heading-color">Quality &amp; Hygiene</h4><p class="text-soft text-sm mt-2">A dedicated check on every ingredient, every station, every single service.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us / values -->
+  <section class="py-16 px-6 lg:px-8 bg-soft">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center reveal mb-10">
+        <p class="section-eyebrow">Why Choose Us</p>
+        <h2 class="font-display text-3xl md:text-4xl font-semibold mt-2">Our Values, In Practice</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="reveal bg-card border border-app rounded-xl p-6 shadow-warm"><h4 class="font-semibold heading-color">Fresh Ingredients</h4><p class="text-soft text-sm mt-2">Sourced from local markets every morning.</p></div>
+        <div class="reveal bg-card border border-app rounded-xl p-6 shadow-warm" style="transition-delay:.06s"><h4 class="font-semibold heading-color">Clean Kitchen Practice</h4><p class="text-soft text-sm mt-2">Daily hygiene checks across every station.</p></div>
+        <div class="reveal bg-card border border-app rounded-xl p-6 shadow-warm" style="transition-delay:.12s"><h4 class="font-semibold heading-color">Affordable Pricing</h4><p class="text-soft text-sm mt-2">No hidden charges, ever — what you see is what you pay.</p></div>
+        <div class="reveal bg-card border border-app rounded-xl p-6 shadow-warm" style="transition-delay:.18s"><h4 class="font-semibold heading-color">Food Quality Standards</h4><p class="text-soft text-sm mt-2">Recipes tested and approved before they reach the menu.</p></div>
+        <div class="reveal bg-card border border-app rounded-xl p-6 shadow-warm" style="transition-delay:.24s"><h4 class="font-semibold heading-color">Customer Commitment</h4><p class="text-soft text-sm mt-2">Feedback taken seriously, every time.</p></div>
+        <div class="reveal bg-card border border-app rounded-xl p-6 shadow-warm" style="transition-delay:.3s"><h4 class="font-semibold heading-color">Family Friendly</h4><p class="text-soft text-sm mt-2">Seating and portions made for every generation at the table.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-16 px-6 lg:px-8 bg-app">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center reveal mb-8">
+        <p class="section-eyebrow">Good To Know</p>
+        <h2 class="font-display text-3xl md:text-4xl font-semibold mt-2">Frequently Asked Questions</h2>
+      </div>
+      <div id="faq-list" class="space-y-3"></div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="py-16 px-6 lg:px-8 bg-soft">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center reveal mb-4">
+        <p class="section-eyebrow">Customer Reviews</p>
+        <h2 class="font-display text-3xl md:text-4xl font-semibold mt-2">4.8 / 5 From 1,200+ Guests</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6 mt-10" id="about-testimonials"></div>
+    </div>
+  </section>
+
+  <!-- Restaurant info -->
+  <section class="py-16 px-6 lg:px-8 bg-app">
+    <div class="max-w-4xl mx-auto reveal bg-card border border-app rounded-2xl p-8 md:p-10 shadow-warm grid sm:grid-cols-2 gap-6 text-sm">
+      <div><h4 class="font-semibold heading-color mb-1">Address</h4><p class="text-soft" id="info-address"></p></div>
+      <div><h4 class="font-semibold heading-color mb-1">Phone</h4><p class="text-soft" id="info-phone"></p></div>
+      <div><h4 class="font-semibold heading-color mb-1">Email</h4><p class="text-soft" id="info-email"></p></div>
+      <div><h4 class="font-semibold heading-color mb-1">Opening Hours</h4><p class="text-soft" id="info-hours"></p></div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ CONTACT PAGE ============ -->
+<section id="page-contact" class="page">
+  <section class="pt-36 pb-12 px-6 lg:px-8 bg-soft text-center">
+    <p class="section-eyebrow">Get In Touch</p>
+    <h1 class="font-display text-4xl md:text-6xl font-semibold mt-3">Visit or Reach Us</h1>
+  </section>
+
+  <section class="py-16 px-6 lg:px-8 bg-app">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12">
+      <!-- Left: info + form -->
+      <div class="reveal-left space-y-8">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="bg-card border border-app rounded-xl p-5 shadow-warm">
+            <p class="text-xs text-muted font-semibold uppercase">Phone</p>
+            <p class="mt-1 font-semibold" id="contact-phone"></p>
+          </div>
+          <div class="bg-card border border-app rounded-xl p-5 shadow-warm">
+            <p class="text-xs text-muted font-semibold uppercase">Email</p>
+            <p class="mt-1 font-semibold" id="contact-email"></p>
+          </div>
+          <div class="bg-card border border-app rounded-xl p-5 shadow-warm">
+            <p class="text-xs text-muted font-semibold uppercase">Address</p>
+            <p class="mt-1 font-semibold" id="contact-address"></p>
+          </div>
+          <div class="bg-card border border-app rounded-xl p-5 shadow-warm">
+            <p class="text-xs text-muted font-semibold uppercase">Opening Hours</p>
+            <p class="mt-1 font-semibold" id="contact-hours"></p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <a id="whatsapp-btn" href="#" target="_blank" class="btn" style="background:#25D366; color:#fff;">💬 WhatsApp Us</a>
+          <a id="call-btn" href="#" class="btn btn-outline">📞 Call Now</a>
+        </div>
+
+        <div class="flex gap-4" id="social-links"></div>
+
+        <form id="contact-form" class="bg-card border border-app rounded-2xl p-6 md:p-8 shadow-warm space-y-4">
+          <h3 class="font-display text-2xl font-semibold heading-color">Send Us a Message</h3>
+          <input required type="text" placeholder="Your Name" class="w-full rounded-lg px-4 py-3">
+          <input required type="tel" placeholder="Phone Number" class="w-full rounded-lg px-4 py-3">
+          <input required type="email" placeholder="Email Address" class="w-full rounded-lg px-4 py-3">
+          <textarea required rows="4" placeholder="Your Message" class="w-full rounded-lg px-4 py-3"></textarea>
+          <button type="submit" class="btn btn-primary w-full">Send Message</button>
+        </form>
+      </div>
+
+      <!-- Right: map -->
+      <div class="reveal-right">
+        <div class="rounded-2xl overflow-hidden shadow-warm border border-app h-full min-h-[420px]">
+          <iframe class="w-full h-full min-h-[420px]" style="border:0;" loading="lazy"
+            src="https://www.google.com/maps?q=Connaught+Place+New+Delhi&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ ADMIN PAGE ============ -->
+<section id="page-admin" class="page">
+
+  <!-- LOGIN -->
+  <section id="admin-login-screen" class="min-h-screen flex items-center justify-center px-6 bg-soft pt-24 pb-16">
+    <div class="reveal-scale in bg-card border border-app rounded-2xl shadow-warm p-8 md:p-10 w-full max-w-sm">
+      <p class="section-eyebrow text-center">Restricted Area</p>
+      <h2 class="font-display text-3xl font-semibold text-center mt-2 mb-6">Admin Login</h2>
+      <div class="space-y-4">
+        <div>
+          <label class="text-xs font-semibold text-muted uppercase">Admin ID</label>
+          <input id="admin-id" type="text" placeholder="admin" class="w-full rounded-lg px-4 py-3 mt-1">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-muted uppercase">Password</label>
+          <input id="admin-pass" type="password" placeholder="••••••••" class="w-full rounded-lg px-4 py-3 mt-1">
+        </div>
+        <p id="login-error" class="hidden text-sm text-red-500 font-semibold">Incorrect Admin ID or Password.</p>
+        <button id="admin-login-btn" class="btn btn-primary w-full">Login</button>
+        <p class="text-xs text-muted text-center pt-2">Demo credentials — ID: <b>admin</b> · Password: <b>admin123</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="admin-dashboard" class="hidden pt-24 bg-app min-h-screen">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-8">
+      <div class="flex items-center justify-between flex-wrap gap-4 mb-8">
+        <div>
+          <p class="section-eyebrow">Owner Dashboard</p>
+          <h1 class="font-display text-3xl font-semibold">Manage Swaad Ghar</h1>
+        </div>
+        <button id="admin-logout-btn" class="btn btn-outline">Logout</button>
+      </div>
+
+      <div class="flex gap-2 overflow-x-auto border-b border-app mb-8" id="admin-tabs">
+        <button data-tab="settings" class="admin-tab-btn font-semibold px-4 py-3 border-b-2 border-primary text-primary">Website Settings</button>
+        <button data-tab="home" class="admin-tab-btn font-semibold px-4 py-3 border-b-2 border-transparent">Home Content</button>
+        <button data-tab="gallery" class="admin-tab-btn font-semibold px-4 py-3 border-b-2 border-transparent">Gallery Items</button>
+        <button data-tab="about" class="admin-tab-btn font-semibold px-4 py-3 border-b-2 border-transparent">About Content</button>
+        <button data-tab="contact" class="admin-tab-btn font-semibold px-4 py-3 border-b-2 border-transparent">Contact Details</button>
+        <button data-tab="theme" class="admin-tab-btn font-semibold px-4 py-3 border-b-2 border-transparent">Theme Settings</button>
+      </div>
+
+      <!-- Website Settings -->
+      <div class="admin-panel" data-panel="settings">
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-card border border-app rounded-xl p-6 shadow-warm space-y-3">
+            <h3 class="font-semibold heading-color mb-2">Brand</h3>
+            <label class="text-xs text-muted font-semibold uppercase">Restaurant Name</label>
+            <input id="set-name" class="w-full rounded-lg px-3 py-2">
+            <label class="text-xs text-muted font-semibold uppercase">Logo Text / Emoji</label>
+            <input id="set-logo" class="w-full rounded-lg px-3 py-2">
+          </div>
+          <div class="bg-card border border-app rounded-xl p-6 shadow-warm space-y-3">
+            <h3 class="font-semibold heading-color mb-2">Hero Background Image</h3>
+            <label class="text-xs text-muted font-semibold uppercase">Image URL</label>
+            <input id="set-hero-img" class="w-full rounded-lg px-3 py-2">
+          </div>
+        </div>
+        <button class="btn btn-primary mt-6 admin-save" data-target="settings">Save Changes</button>
+      </div>
+
+      <!-- Home Content -->
+      <div class="admin-panel hidden" data-panel="home">
+        <div class="bg-card border border-app rounded-xl p-6 shadow-warm space-y-3 max-w-2xl">
+          <label class="text-xs text-muted font-semibold uppercase">Hero Heading</label>
+          <input id="home-heading" class="w-full rounded-lg px-3 py-2">
+          <label class="text-xs text-muted font-semibold uppercase">Hero Subtitle</label>
+          <textarea id="home-sub" rows="3" class="w-full rounded-lg px-3 py-2"></textarea>
+        </div>
+        <button class="btn btn-primary mt-6 admin-save" data-target="home">Save Changes</button>
+      </div>
+
+      <!-- Gallery Items -->
+      <div class="admin-panel hidden" data-panel="gallery">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="font-semibold heading-color">Food Items (<span id="food-count">0</span>)</h3>
+          <button id="add-food-btn" class="btn btn-primary !py-2 !px-4 text-sm">+ Add New Item</button>
+        </div>
+        <div class="overflow-x-auto bg-card border border-app rounded-xl shadow-warm">
+          <table class="w-full text-sm">
+            <thead><tr class="text-left text-muted border-b border-app">
+              <th class="p-3">Image</th><th class="p-3">Name</th><th class="p-3">Category</th><th class="p-3">Price ₹</th><th class="p-3">Actions</th>
+            </tr></thead>
+            <tbody id="admin-food-table"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- About Content -->
+      <div class="admin-panel hidden" data-panel="about">
+        <div class="bg-card border border-app rounded-xl p-6 shadow-warm space-y-3 max-w-2xl">
+          <label class="text-xs text-muted font-semibold uppercase">Owner Name &amp; Title</label>
+          <input id="about-owner-name" class="w-full rounded-lg px-3 py-2">
+          <label class="text-xs text-muted font-semibold uppercase">Owner Message</label>
+          <textarea id="about-owner-msg" rows="3" class="w-full rounded-lg px-3 py-2"></textarea>
+          <label class="text-xs text-muted font-semibold uppercase">Owner Image URL</label>
+          <input id="about-owner-img" class="w-full rounded-lg px-3 py-2">
+        </div>
+        <button class="btn btn-primary mt-6 admin-save" data-target="about">Save Changes</button>
+      </div>
+
+      <!-- Contact Details -->
+      <div class="admin-panel hidden" data-panel="contact">
+        <div class="bg-card border border-app rounded-xl p-6 shadow-warm space-y-3 max-w-2xl">
+          <label class="text-xs text-muted font-semibold uppercase">Phone Number</label>
+          <input id="c-phone" class="w-full rounded-lg px-3 py-2">
+          <label class="text-xs text-muted font-semibold uppercase">WhatsApp Number</label>
+          <input id="c-whatsapp" class="w-full rounded-lg px-3 py-2">
+          <label class="text-xs text-muted font-semibold uppercase">Email</label>
+          <input id="c-email" class="w-full rounded-lg px-3 py-2">
+          <label class="text-xs text-muted font-semibold uppercase">Address</label>
+          <input id="c-address" class="w-full rounded-lg px-3 py-2">
+          <label class="text-xs text-muted font-semibold uppercase">Opening Hours</label>
+          <input id="c-hours" class="w-full rounded-lg px-3 py-2">
+          <label class="text-xs text-muted font-semibold uppercase">Instagram URL</label>
+          <input id="c-insta" class="w-full rounded-lg px-3 py-2">
+          <label class="text-xs text-muted font-semibold uppercase">Facebook URL</label>
+          <input id="c-fb" class="w-full rounded-lg px-3 py-2">
+        </div>
+        <button class="btn btn-primary mt-6 admin-save" data-target="contact">Save Changes</button>
+      </div>
+
+      <!-- Theme Settings -->
+      <div class="admin-panel hidden" data-panel="theme">
+        <div class="bg-card border border-app rounded-xl p-6 shadow-warm grid sm:grid-cols-2 gap-4 max-w-2xl">
+          <div><label class="text-xs text-muted font-semibold uppercase">Primary (Saffron)</label><input id="theme-primary" type="color" class="w-full h-11 rounded-lg"></div>
+          <div><label class="text-xs text-muted font-semibold uppercase">Secondary (Walnut)</label><input id="theme-secondary" type="color" class="w-full h-11 rounded-lg"></div>
+          <div><label class="text-xs text-muted font-semibold uppercase">Background (Cream)</label><input id="theme-bg" type="color" class="w-full h-11 rounded-lg"></div>
+          <div><label class="text-xs text-muted font-semibold uppercase">Accent (Charcoal Text)</label><input id="theme-accent" type="color" class="w-full h-11 rounded-lg"></div>
+        </div>
+        <button class="btn btn-primary mt-6 admin-save" data-target="theme">Save &amp; Apply</button>
+      </div>
+    </div>
+  </section>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-secondary py-12 px-6 lg:px-8" style="background:var(--secondary);">
+  <div class="max-w-7xl mx-auto text-center text-[#F3E7D8]">
+    <p class="font-display text-2xl">Swaad Ghar</p>
+    <p class="text-sm mt-2 opacity-80">Authentic Indian flavours, served with warmth — since day one.</p>
+    <p class="text-xs mt-6 opacity-60">© <span id="year"></span> Swaad Ghar. Built for demonstration purposes.</p>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<div id="lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center p-6" style="background:rgba(0,0,0,0);">
+  <div class="max-w-lg w-full bg-card rounded-2xl overflow-hidden shadow-warm scale-95 opacity-0 transition-all duration-300" id="lightbox-card">
+    <img id="lightbox-img" class="w-full h-64 object-cover" src="" alt="">
+    <div class="p-6">
+      <h3 id="lightbox-name" class="font-display text-2xl font-semibold heading-color"></h3>
+      <p id="lightbox-desc" class="text-soft text-sm mt-2"></p>
+      <div class="flex justify-between items-center mt-4">
+        <span id="lightbox-price" class="font-bold text-lg heading-color"></span>
+        <button id="lightbox-close" class="btn btn-outline !py-2 !px-4 text-sm">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast fixed bottom-6 right-6 z-[200] bg-card border border-app shadow-warm rounded-xl px-5 py-4 text-sm font-semibold opacity-0 translate-y-4 pointer-events-none">✅ Message sent (demo)!</div>
+
+<script>
+/* ============================================================
+   DATA LAYER — default content + localStorage persistence
+   ============================================================ */
+const STORAGE_KEY = 'swaadGharCMS';
+
+const defaultFoods = [
+  {id:1, name:"Samosa (2 pcs)", cat:"Starters", desc:"Crispy pastry, spiced potato filling, served hot.", price:60, img:"https://images.unsplash.com/photo-1601050690597-df0568f70950?q=80&w=500&auto=format&fit=crop", featured:true},
+  {id:2, name:"Veg Chowmein", cat:"Fast Food", desc:"Stir-fried noodles with fresh garden vegetables.", price:130, img:"https://images.unsplash.com/photo-1585032226651-759b368d7246?q=80&w=500&auto=format&fit=crop"},
+  {id:3, name:"Chicken Chowmein", cat:"Fast Food", desc:"Wok-tossed noodles with tender chicken pieces.", price:170, img:"https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?q=80&w=500&auto=format&fit=crop"},
+  {id:4, name:"Chilli Chicken", cat:"Starters", desc:"Spicy, tangy, wok-fried Indo-Chinese classic.", price:220, img:"https://images.unsplash.com/photo-1603360946369-dc9bb6258143?q=80&w=500&auto=format&fit=crop", featured:true},
+  {id:5, name:"Veg Burger", cat:"Fast Food", desc:"Grilled veggie patty, fresh lettuce, house sauce.", price:110, img:"https://images.unsplash.com/photo-1550317138-10000687a72b?q=80&w=500&auto=format&fit=crop"},
+  {id:6, name:"Chicken Burger", cat:"Fast Food", desc:"Juicy grilled chicken patty in a soft bun.", price:150, img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=500&auto=format&fit=crop"},
+  {id:7, name:"Margherita Pizza", cat:"Fast Food", desc:"Classic cheese and tomato on a thin crust.", price:249, img:"https://images.unsplash.com/photo-1604068549290-dea0200e3a55?q=80&w=500&auto=format&fit=crop"},
+  {id:8, name:"Paneer Pizza", cat:"Vegetarian", desc:"Loaded with spiced paneer and bell peppers.", price:279, img:"https://images.unsplash.com/photo-1548369937-47519962c11a?q=80&w=500&auto=format&fit=crop"},
+  {id:9, name:"Butter Chicken", cat:"Non-Vegetarian", desc:"Tender chicken in a rich, creamy tomato gravy.", price:320, img:"https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?q=80&w=500&auto=format&fit=crop", featured:true},
+  {id:10, name:"Chicken Biryani", cat:"Rice", desc:"Fragrant basmati rice layered with spiced chicken.", price:280, img:"https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?q=80&w=500&auto=format&fit=crop", featured:true},
+  {id:11, name:"Mutton Curry", cat:"Non-Vegetarian", desc:"Slow-cooked mutton in traditional home spices.", price:360, img:"https://images.unsplash.com/photo-1545247181-516773cae754?q=80&w=500&auto=format&fit=crop"},
+  {id:12, name:"Fish Fry", cat:"Non-Vegetarian", desc:"Crisp, marinated fish fried to golden perfection.", price:290, img:"https://images.unsplash.com/photo-1580217593608-61931cefc821?q=80&w=500&auto=format&fit=crop"},
+  {id:13, name:"Fish Curry", cat:"Non-Vegetarian", desc:"Tangy coconut-based curry, coastal style.", price:310, img:"https://images.unsplash.com/photo-1626777552726-4a600355fb09?q=80&w=500&auto=format&fit=crop"},
+  {id:14, name:"Paneer Butter Masala", cat:"Vegetarian", desc:"Soft paneer cubes in a velvety tomato gravy.", price:260, img:"https://images.unsplash.com/photo-1631452180519-c014fe946bc7?q=80&w=500&auto=format&fit=crop"},
+  {id:15, name:"Dal Tadka", cat:"Vegetarian", desc:"Yellow lentils tempered with ghee and cumin.", price:150, img:"https://images.unsplash.com/photo-1546833999-b9f581a1996d?q=80&w=500&auto=format&fit=crop"},
+  {id:16, name:"Jeera Rice", cat:"Rice", desc:"Fluffy basmati rice tossed with roasted cumin.", price:140, img:"https://images.unsplash.com/photo-1596797038530-2c107229654b?q=80&w=500&auto=format&fit=crop"},
+  {id:17, name:"Veg Fried Rice", cat:"Rice", desc:"Wok-fried rice with crisp mixed vegetables.", price:160, img:"https://images.unsplash.com/photo-1512058564366-18510be2db19?q=80&w=500&auto=format&fit=crop"},
+  {id:18, name:"Tandoori Roti", cat:"Breads", desc:"Whole-wheat bread, char-baked in the tandoor.", price:25, img:"https://images.unsplash.com/photo-1626074353765-517a681e40be?q=80&w=500&auto=format&fit=crop"},
+  {id:19, name:"Butter Naan", cat:"Breads", desc:"Soft leavened bread, brushed with fresh butter.", price:45, img:"https://images.unsplash.com/photo-1601050690597-df0568f70950?q=80&w=500&auto=format&fit=crop"},
+  {id:20, name:"Plain Naan", cat:"Breads", desc:"Classic tandoor-baked bread, light and fluffy.", price:35, img:"https://images.unsplash.com/photo-1633945274405-b6c8069047b0?q=80&w=500&auto=format&fit=crop"},
+  {id:21, name:"Masala Dosa", cat:"Vegetarian", desc:"Crisp rice crepe filled with spiced potato.", price:130, img:"https://images.unsplash.com/photo-1668236543090-82eba5ee5976?q=80&w=500&auto=format&fit=crop"},
+  {id:22, name:"Idli (4 pcs)", cat:"Starters", desc:"Steamed rice cakes, soft and light, served with chutney.", price:90, img:"https://images.unsplash.com/photo-1589301760014-d929f3979dbc?q=80&w=500&auto=format&fit=crop"},
+  {id:23, name:"Gulab Jamun (2 pcs)", cat:"Desserts", desc:"Soft milk dumplings soaked in warm sugar syrup.", price:80, img:"https://images.unsplash.com/photo-1666190091066-8c8c2264a6f0?q=80&w=500&auto=format&fit=crop", featured:true},
+  {id:24, name:"Masala Chai", cat:"Beverages", desc:"Spiced milk tea, brewed the traditional way.", price:40, img:"https://images.unsplash.com/photo-1571934811356-5cc061b6821f?q=80&w=500&auto=format&fit=crop"},
+];
+
+const defaultData = {
+  siteName: "Swaad Ghar",
+  logoText: "Swaad Ghar",
+  heroImg: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?q=80&w=1800&auto=format&fit=crop",
+  heroHeading: "Fresh Indian Flavours,\nServed With Warmth",
+  heroSub: "At Swaad Ghar, every dish is cooked fresh with authentic spices, honest ingredients and a lot of love — at prices every family can enjoy.",
+  ownerName: "Ramesh Verma, Founder & Head Chef",
+  ownerMsg: "I grew up watching my mother cook for the whole neighbourhood — nobody ever left hungry. Swaad Ghar is my way of keeping that table open.",
+  ownerImg: "https://images.unsplash.com/photo-1583394293214-28ded15ee548?q=80&w=600&auto=format&fit=crop",
+  phone: "+91 98765 43210",
+  whatsapp: "919876543210",
+  email: "hello@swaadghar.in",
+  address: "12, Gali No. 4, Connaught Place, New Delhi, Delhi 110001",
+  hours: "Mon–Sun: 11:00 AM – 11:00 PM",
+  instagram: "https://instagram.com",
+  facebook: "https://facebook.com",
+  theme: { primary:"#D97706", secondary:"#5C3A21", bg:"#FFF8F0", accent:"#2B2B2B" },
+  foods: defaultFoods,
+};
+
+function loadData(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      return Object.assign({}, defaultData, parsed, {theme: Object.assign({}, defaultData.theme, parsed.theme||{})});
+    }
+  }catch(e){}
+  return JSON.parse(JSON.stringify(defaultData));
+}
+function saveData(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData)); }
+
+let siteData = loadData();
+
+const faqs = [
+  {q:"What are your opening hours?", a:"We're open every day from 11:00 AM to 11:00 PM, including public holidays."},
+  {q:"Do I need a reservation?", a:"Walk-ins are always welcome, but for groups of 6 or more we recommend booking a table in advance."},
+  {q:"Do you offer takeaway or delivery?", a:"Yes — both takeaway and home delivery are available through our front desk and delivery partners."},
+  {q:"What payment methods do you accept?", a:"We accept cash, all major cards, and UPI payments."},
+  {q:"Is parking available?", a:"Yes, free parking is available for dine-in guests right outside the restaurant."},
+  {q:"Do you have vegetarian and non-vegetarian options?", a:"Absolutely — our menu is clearly split between vegetarian and non-vegetarian dishes for easy browsing."},
+  {q:"Is the seating family-friendly?", a:"Yes, we offer comfortable family seating along with high chairs for young children."},
+  {q:"Can you host special events?", a:"Yes, we host birthdays, small get-togethers and family celebrations — just contact us in advance."},
+];
+
+const testimonials = [
+  {name:"Anita Sharma", text:"Feels exactly like home-cooked food. The butter chicken is unbeatable and the staff treats you like family."},
+  {name:"Rahul Mehta", text:"Great portions, honest prices, and the biryani is consistently good every time we visit."},
+  {name:"Priya & Family", text:"We bring the kids every weekend. Clean, warm, and the thali combo is perfect for sharing."},
+];
+
+/* ============================================================
+   ROUTER — simple hash-based page switch
+   ============================================================ */
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const target = document.getElementById('page-'+name);
+  if(target) target.classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l=>{
+    l.classList.toggle('active', l.dataset.page===name);
+  });
+  window.scrollTo({top:0, behavior:'auto'});
+  refreshReveal();
+}
+document.querySelectorAll('.page-link').forEach(link=>{
+  link.addEventListener('click', e=>{
+    e.preventDefault();
+    const page = link.dataset.page;
+    history.replaceState(null,'','#'+page);
+    showPage(page);
+    document.getElementById('mobile-menu').classList.remove('open');
+  });
+});
+window.addEventListener('load', ()=>{
+  const initial = location.hash.replace('#','') || 'home';
+  showPage(['home','gallery','about','contact','admin'].includes(initial) ? initial : 'home');
+});
+
+/* Mobile menu */
+document.getElementById('hamburger').addEventListener('click', ()=>{
+  document.getElementById('mobile-menu').classList.toggle('open');
+});
+
+/* Header scroll state */
+window.addEventListener('scroll', ()=>{
+  document.getElementById('site-header').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+/* Dark/light toggle */
+const themeToggle = document.getElementById('theme-toggle');
+function applyColorMode(mode){
+  document.documentElement.classList.toggle('dark', mode==='dark');
+  themeToggle.querySelector('.toggle-dot').textContent = mode==='dark' ? '☀️' : '🌙';
+  localStorage.setItem('swaadGharMode', mode);
+}
+applyColorMode(localStorage.getItem('swaadGharMode') || 'light');
+themeToggle.addEventListener('click', ()=>{
+  applyColorMode(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+});
+
+/* ============================================================
+   SCROLL REVEAL via IntersectionObserver
+   ============================================================ */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+},{threshold:0.15});
+function refreshReveal(){
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale').forEach(el=>{
+    if(!el.classList.contains('in')) io.observe(el);
+  });
+}
+
+/* ============================================================
+   SPARKLE CLICK EFFECT (on empty space only)
+   ============================================================ */
+document.addEventListener('click', (e)=>{
+  const interactive = e.target.closest('a,button,input,textarea,select,label,img,form');
+  if(interactive) return;
+  const count = 5;
+  for(let i=0;i<count;i++){
+    const s = document.createElement('div');
+    s.className='spark';
+    const angle = Math.random()*Math.PI*2;
+    const dist = 30+Math.random()*30;
+    s.style.setProperty('--dx', Math.cos(angle)*dist+'px');
+    s.style.setProperty('--dy', Math.sin(angle)*dist+'px');
+    s.style.left = e.clientX+'px';
+    s.style.top = e.clientY+'px';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(), 950);
+  }
+});
+
+/* ============================================================
+   RENDER FUNCTIONS — build DOM from siteData
+   ============================================================ */
+function foodCardHTML(f){
+  return `
+  <div class="food-card reveal-scale bg-card border border-app rounded-2xl overflow-hidden shadow-warm" data-cat="${f.cat}" data-name="${f.name.toLowerCase()}">
+    <div class="img-wrap"><img src="${f.img}" alt="${f.name}" class="w-full h-48 object-cover" loading="lazy"></div>
+    <div class="p-5">
+      <div class="flex justify-between items-start gap-2">
+        <h3 class="font-display text-xl font-semibold heading-color">${f.name}</h3>
+        <span class="text-xs bg-soft text-primary font-bold px-2 py-1 rounded-full shrink-0">${f.cat}</span>
+      </div>
+      <p class="text-soft text-sm mt-2 leading-snug">${f.desc}</p>
+      <div class="flex items-center justify-between mt-4">
+        <span class="font-bold text-lg heading-color">₹${f.price}</span>
+        <button class="view-food-btn btn btn-outline !py-1.5 !px-3 text-xs" data-id="${f.id}">View Details</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderHome(){
+  document.getElementById('hero-bg-img').style.backgroundImage = `url('${siteData.heroImg}')`;
+  const featured = siteData.foods.filter(f=>f.featured).slice(0,4);
+  document.getElementById('featured-grid').innerHTML = featured.map(foodCardHTML).join('');
+  document.getElementById('gallery-preview').innerHTML = siteData.foods.slice(0,8).map(f=>`
+    <div class="reveal-scale rounded-xl overflow-hidden shadow-warm group">
+      <img src="${f.img}" alt="${f.name}" class="w-full h-32 sm:h-40 object-cover group-hover:scale-110 transition-transform duration-500">
+    </div>`).join('');
+  document.getElementById('home-testimonials').innerHTML = testimonials.map(t=>`
+    <div class="reveal-scale bg-card border border-app rounded-2xl p-6 shadow-warm">
+      <p class="text-primary text-lg mb-2">★★★★★</p>
+      <p class="text-soft text-sm italic">"${t.text}"</p>
+      <p class="mt-4 font-semibold heading-color text-sm">— ${t.name}</p>
+    </div>`).join('');
+}
+
+let activeCategory = 'All';
+let searchQuery = '';
+const categories = ["All","Starters","Vegetarian","Non-Vegetarian","Rice","Breads","Snacks","Fast Food","Desserts","Beverages"];
+
+function renderCategoryFilters(){
+  const wrap = document.getElementById('category-filters');
+  wrap.innerHTML = categories.map(c=>`
+    <button class="cat-btn shrink-0 px-4 py-2 rounded-full text-sm font-semibold border transition-colors ${c===activeCategory ? 'btn-primary border-transparent' : 'bg-card border-app text-soft'}" data-cat="${c}">${c}</button>
+  `).join('');
+  wrap.querySelectorAll('.cat-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{ activeCategory = btn.dataset.cat; renderCategoryFilters(); renderFoodGrid(); });
+  });
+}
+
+function renderFoodGrid(){
+  const grid = document.getElementById('food-grid');
+  const filtered = siteData.foods.filter(f=>{
+    const matchCat = activeCategory==='All' || f.cat===activeCategory;
+    const matchSearch = f.name.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchCat && matchSearch;
+  });
+  grid.innerHTML = filtered.map(foodCardHTML).join('');
+  document.getElementById('no-results').classList.toggle('hidden', filtered.length>0);
+  grid.querySelectorAll('.reveal-scale').forEach((el,i)=>{
+    el.style.transitionDelay = Math.min(i*0.05,0.4)+'s';
+    io.observe(el);
+  });
+  grid.querySelectorAll('.view-food-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=> openLightbox(parseInt(btn.dataset.id)));
+  });
+}
+document.getElementById('food-search').addEventListener('input', (e)=>{ searchQuery = e.target.value; renderFoodGrid(); });
+
+function openLightbox(id){
+  const f = siteData.foods.find(x=>x.id===id);
+  if(!f) return;
+  document.getElementById('lightbox-img').src = f.img;
+  document.getElementById('lightbox-name').textContent = f.name;
+  document.getElementById('lightbox-desc').textContent = f.desc;
+  document.getElementById('lightbox-price').textContent = '₹'+f.price;
+  const lb = document.getElementById('lightbox');
+  lb.classList.remove('hidden'); lb.classList.add('flex');
+  requestAnimationFrame(()=>{
+    lb.style.background='rgba(10,6,3,0.7)';
+    const card = document.getElementById('lightbox-card');
+    card.classList.remove('scale-95','opacity-0');
+  });
+}
+function closeLightbox(){
+  const lb = document.getElementById('lightbox');
+  lb.style.background='rgba(0,0,0,0)';
+  document.getElementById('lightbox-card').classList.add('scale-95','opacity-0');
+  setTimeout(()=>{ lb.classList.add('hidden'); lb.classList.remove('flex'); },250);
+}
+document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+document.getElementById('lightbox').addEventListener('click', (e)=>{ if(e.target.id==='lightbox') closeLightbox(); });
+
+function renderAbout(){
+  document.getElementById('faq-list').innerHTML = faqs.map((f,i)=>`
+    <div class="reveal bg-card border border-app rounded-xl overflow-hidden shadow-warm">
+      <button class="faq-q w-full text-left px-5 py-4 font-semibold flex justify-between items-center heading-color" data-i="${i}">
+        <span>${f.q}</span><span class="faq-arrow text-primary transition-transform">▾</span>
+      </button>
+      <div class="acc-panel px-5" id="faq-panel-${i}"><p class="text-soft text-sm pb-4">${f.a}</p></div>
+    </div>`).join('');
+  document.querySelectorAll('.faq-q').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const panel = document.getElementById('faq-panel-'+btn.dataset.i);
+      const isOpen = panel.style.maxHeight && panel.style.maxHeight !== '0px';
+      document.querySelectorAll('.acc-panel').forEach(p=>p.style.maxHeight='0px');
+      document.querySelectorAll('.faq-arrow').forEach(a=>a.style.transform='rotate(0deg)');
+      if(!isOpen){ panel.style.maxHeight = panel.scrollHeight+'px'; btn.querySelector('.faq-arrow').style.transform='rotate(180deg)'; }
+    });
+  });
+  document.getElementById('about-testimonials').innerHTML = testimonials.map(t=>`
+    <div class="reveal-scale bg-card border border-app rounded-2xl p-6 shadow-warm">
+      <p class="text-primary text-lg mb-2">★★★★★</p>
+      <p class="text-soft text-sm italic">"${t.text}"</p>
+      <p class="mt-4 font-semibold heading-color text-sm">— ${t.name}</p>
+    </div>`).join('');
+  document.getElementById('info-address').textContent = siteData.address;
+  document.getElementById('info-phone').textContent = siteData.phone;
+  document.getElementById('info-email').textContent = siteData.email;
+  document.getElementById('info-hours').textContent = siteData.hours;
+}
+
+function renderContact(){
+  document.getElementById('contact-phone').textContent = siteData.phone;
+  document.getElementById('contact-email').textContent = siteData.email;
+  document.getElementById('contact-address').textContent = siteData.address;
+  document.getElementById('contact-hours').textContent = siteData.hours;
+  document.getElementById('whatsapp-btn').href = `https://wa.me/${siteData.whatsapp}`;
+  document.getElementById('call-btn').href = `tel:${siteData.phone.replace(/\s/g,'')}`;
+  document.getElementById('social-links').innerHTML = `
+    <a href="${siteData.instagram}" target="_blank" class="btn btn-ghost !py-2 !px-4 text-sm">Instagram</a>
+    <a href="${siteData.facebook}" target="_blank" class="btn btn-ghost !py-2 !px-4 text-sm">Facebook</a>`;
+}
+document.getElementById('contact-form').addEventListener('submit', (e)=>{
+  e.preventDefault();
+  showToast("✅ Message sent — we'll get back to you soon (demo)!");
+  e.target.reset();
+});
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.remove('opacity-0','translate-y-4');
+  setTimeout(()=>{ t.classList.add('opacity-0','translate-y-4'); }, 3000);
+}
+
+function renderAll(){
+  renderHome();
+  renderCategoryFilters();
+  renderFoodGrid();
+  renderAbout();
+  renderContact();
+  applyTheme();
+  document.getElementById('year').textContent = new Date().getFullYear();
+  refreshReveal();
+}
+
+function applyTheme(){
+  const r = document.documentElement.style;
+  r.setProperty('--primary', siteData.theme.primary);
+  r.setProperty('--secondary', siteData.theme.secondary);
+  if(!document.documentElement.classList.contains('dark')){
+    r.setProperty('--bg', siteData.theme.bg);
+    r.setProperty('--text', siteData.theme.accent);
+  }
+}
+
+/* ============================================================
+   ADMIN PANEL
+   ============================================================ */
+const ADMIN_ID = 'admin', ADMIN_PASS = 'admin123';
+function isAdminLoggedIn(){ return sessionStorage.getItem('swaadGharAdmin')==='true'; }
+function setAdminSession(v){ sessionStorage.setItem('swaadGharAdmin', v ? 'true':'false'); }
+
+function renderAdminGate(){
+  document.getElementById('admin-login-screen').classList.toggle('hidden', isAdminLoggedIn());
+  document.getElementById('admin-dashboard').classList.toggle('hidden', !isAdminLoggedIn());
+  if(isAdminLoggedIn()) populateAdminForms();
+}
+document.getElementById('admin-login-btn').addEventListener('click', ()=>{
+  const id = document.getElementById('admin-id').value.trim();
+  const pass = document.getElementById('admin-pass').value.trim();
+  if(id===ADMIN_ID && pass===ADMIN_PASS){
+    setAdminSession(true);
+    document.getElementById('login-error').classList.add('hidden');
+    renderAdminGate();
+  } else {
+    document.getElementById('login-error').classList.remove('hidden');
+  }
+});
+document.getElementById('admin-logout-btn').addEventListener('click', ()=>{
+  setAdminSession(false);
+  document.getElementById('admin-id').value=''; document.getElementById('admin-pass').value='';
+  renderAdminGate();
+});
+
+/* Admin tabs */
+document.querySelectorAll('.admin-tab-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.admin-tab-btn').forEach(b=>{ b.classList.remove('text-primary','border-primary'); b.classList.add('border-transparent'); });
+    btn.classList.add('text-primary','border-primary'); btn.classList.remove('border-transparent');
+    document.querySelectorAll('.admin-panel').forEach(p=>p.classList.add('hidden'));
+    document.querySelector(`.admin-panel[data-panel="${btn.dataset.tab}"]`).classList.remove('hidden');
+  });
+});
+
+function populateAdminForms(){
+  document.getElementById('set-name').value = siteData.siteName;
+  document.getElementById('set-logo').value = siteData.logoText;
+  document.getElementById('set-hero-img').value = siteData.heroImg;
+  document.getElementById('home-heading').value = siteData.heroHeading;
+  document.getElementById('home-sub').value = siteData.heroSub;
+  document.getElementById('about-owner-name').value = siteData.ownerName;
+  document.getElementById('about-owner-msg').value = siteData.ownerMsg;
+  document.getElementById('about-owner-img').value = siteData.ownerImg;
+  document.getElementById('c-phone').value = siteData.phone;
+  document.getElementById('c-whatsapp').value = siteData.whatsapp;
+  document.getElementById('c-email').value = siteData.email;
+  document.getElementById('c-address').value = siteData.address;
+  document.getElementById('c-hours').value = siteData.hours;
+  document.getElementById('c-insta').value = siteData.instagram;
+  document.getElementById('c-fb').value = siteData.facebook;
+  document.getElementById('theme-primary').value = siteData.theme.primary;
+  document.getElementById('theme-secondary').value = siteData.theme.secondary;
+  document.getElementById('theme-bg').value = siteData.theme.bg;
+  document.getElementById('theme-accent').value = siteData.theme.accent;
+  renderAdminFoodTable();
+}
+
+function renderAdminFoodTable(){
+  document.getElementById('food-count').textContent = siteData.foods.length;
+  document.getElementById('admin-food-table').innerHTML = siteData.foods.map(f=>`
+    <tr class="border-b border-app" data-id="${f.id}">
+      <td class="p-3"><img src="${f.img}" class="w-14 h-14 rounded-lg object-cover"></td>
+      <td class="p-3 font-semibold">${f.name}</td>
+      <td class="p-3">${f.cat}</td>
+      <td class="p-3">₹${f.price}</td>
+      <td class="p-3 flex gap-2">
+        <button class="edit-food-btn btn btn-ghost !py-1 !px-3 text-xs" data-id="${f.id}">Edit</button>
+        <button class="del-food-btn btn !py-1 !px-3 text-xs" style="background:#c0392b;color:#fff;" data-id="${f.id}">Delete</button>
+      </td>
+    </tr>`).join('');
+  document.querySelectorAll('.edit-food-btn').forEach(b=>b.addEventListener('click', ()=>openFoodEditor(parseInt(b.dataset.id))));
+  document.querySelectorAll('.del-food-btn').forEach(b=>b.addEventListener('click', ()=>{
+    if(confirm('Delete this item?')){
+      siteData.foods = siteData.foods.filter(f=>f.id!==parseInt(b.dataset.id));
+      saveData(); renderAdminFoodTable(); renderFoodGrid(); renderHome();
+    }
+  }));
+}
+
+function openFoodEditor(id){
+  const f = id ? siteData.foods.find(x=>x.id===id) : {id: Date.now(), name:'', cat:'Starters', desc:'', price:0, img:'', featured:false};
+  const name = prompt('Food name:', f.name); if(name===null) return;
+  const cat = prompt('Category (Starters, Vegetarian, Non-Vegetarian, Rice, Breads, Snacks, Fast Food, Desserts, Beverages):', f.cat) || f.cat;
+  const desc = prompt('Short description:', f.desc) || f.desc;
+  const price = parseInt(prompt('Price in ₹:', f.price)) || f.price;
+  const img = prompt('Image URL:', f.img) || f.img;
+  const updated = {...f, name, cat, desc, price, img};
+  if(id){ siteData.foods = siteData.foods.map(x=>x.id===id?updated:x); }
+  else{ siteData.foods.push(updated); }
+  saveData(); renderAdminFoodTable(); renderFoodGrid(); renderHome();
+}
+document.getElementById('add-food-btn').addEventListener('click', ()=>openFoodEditor(null));
+
+/* Save handlers per panel */
+document.querySelectorAll('.admin-save').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const target = btn.dataset.target;
+    if(target==='settings'){
+      siteData.siteName = document.getElementById('set-name').value;
+      siteData.logoText = document.getElementById('set-logo').value;
+      siteData.heroImg = document.getElementById('set-hero-img').value;
+    }
+    if(target==='home'){
+      siteData.heroHeading = document.getElementById('home-heading').value;
+      siteData.heroSub = document.getElementById('home-sub').value;
+    }
+    if(target==='about'){
+      siteData.ownerName = document.getElementById('about-owner-name').value;
+      siteData.ownerMsg = document.getElementById('about-owner-msg').value;
+      siteData.ownerImg = document.getElementById('about-owner-img').value;
+    }
+    if(target==='contact'){
+      siteData.phone = document.getElementById('c-phone').value;
+      siteData.whatsapp = document.getElementById('c-whatsapp').value;
+      siteData.email = document.getElementById('c-email').value;
+      siteData.address = document.getElementById('c-address').value;
+      siteData.hours = document.getElementById('c-hours').value;
+      siteData.instagram = document.getElementById('c-insta').value;
+      siteData.facebook = document.getElementById('c-fb').value;
+    }
+    if(target==='theme'){
+      siteData.theme.primary = document.getElementById('theme-primary').value;
+      siteData.theme.secondary = document.getElementById('theme-secondary').value;
+      siteData.theme.bg = document.getElementById('theme-bg').value;
+      siteData.theme.accent = document.getElementById('theme-accent').value;
+    }
+    saveData();
+    renderAll();
+    btn.textContent = 'Saved ✓';
+    setTimeout(()=>{ btn.textContent = 'Save Changes'; },1500);
+  });
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+renderAll();
+renderAdminGate();
+</script>
+</body>
+</html>
